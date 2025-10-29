@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vue Template</title>
+    <!-- Import Styles -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/styles.css" />
+    <!-- Import Vue.js -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="nav-bar"></div>
+
+      <h1>{{ intro }}</h1>
+
+      
+      <button class="btn btn-primary" @click=vis>
+        vis Efternavn</button>
+
+      <h1>{{fornavn}}</h1>
+      <h1 v-show="vis_efternavn" >{{efternavn}}</h1>
+
+      <input type="text" v-model="fornavn" />
+      <input type="text" v-model="efternavn" />
+
+      <button class="btn btn-primary" @click=AddPerson>
+        Tilføj Person</button>
+
+      <ul>
+        <li v-for="person in personer">
+          <div v-if="person.fornavn === 'Lars'"> HURRA</div>
+          {{person.fornavn}} {{person.efternavn}}</li> 
+      </ul>
+
+      <h1> {{ tal_a }} + {{ tal_b }} = {{ tal_a + tal_b }}</h1> 
+
+
+
+
+    </div>
+
+    <!-- Import App -->
+    <script src="./js/main.js"></script>
+
+    <!-- Mount App -->
+    <script>
+      const mountedApp = app.mount('#app')
+    </script>
+  </body>
+</html>
